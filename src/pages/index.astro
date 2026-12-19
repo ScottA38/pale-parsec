@@ -4,6 +4,7 @@ import MainLayout from "../layouts/MainLayout.astro";
 import londonNightScene from './night-london-street-scene.JPG';
 import loftWindow from './france-loft-window.JPG';
 import Header from "../components/Header.astro";
+import Nav, { type NavConfigItem } from "../components/dashboard/nav.astro";
 import type { GetImageResult } from "astro";
 import tornBillboard from '../torn-billboard-herr-loeffler.jpg';
 
@@ -25,35 +26,12 @@ const headerNavLinks: NavConfigItem[] = [
     label: 'Our Feed'
   }
 ];
-const navConfig: NavConfigItem[] = [ ...headerNavLinks ]
 const optimizedBackground: GetImageResult = await getImage({ src: tornBillboard, format: "webp" });
-type NavConfigItem  = {
-  link: string;
-  label: string;
-}
+
 ---
 <MainLayout title="Freedom Driver" pageTitle={ import.meta.env.INDEX_PAGE_TITLE }>
-  <h2 class="main-page title">{ import.meta.env.INDEX_PAGE_TITLE }</h2>
-  <Header
-    title="Freedom Driver"
-  >
-    <ol class="site navigation list">
-      {
-        navConfig.map((configItem: NavConfigItem, index: number) => {
-          const renderedLi = (
-            <li class="crumb" style={
-              `background-image: url(${optimizedBackground.src}); background-position: ${ (index * 10) }% 0%`
-            }>
-              <span class="highlight">
-                <a class="nav link" href={ configItem.link }>{ configItem.label }</a>
-              </span>
-            </li>
-          );
-
-          return renderedLi;
-        })
-      };
-    </ol>
+  <Header>
+    <Nav navConfig={headerNavLinks} backgroundImage={optimizedBackground}/> 
     <span slot="subheading">
       <sub>For</sub>&#9;Seekers, searchers and heathens.
     </span>
@@ -84,11 +62,7 @@ type NavConfigItem  = {
   </div>
 </MainLayout>
 <style lang="scss">
-  @use '../styles/text.scss' as t;
-  h2 {
-    @include t.title-text;
-    color: white;
-  }
+  
 
   .main-content {
     display: grid;
@@ -140,8 +114,6 @@ type NavConfigItem  = {
         list-style: none;
         text-shadow:
           3px 3px 1px black;
-        transition: 0.2s ease all;
-        transition-delay: 100ms;
 
         
 

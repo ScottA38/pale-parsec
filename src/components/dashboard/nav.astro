@@ -1,0 +1,41 @@
+---
+import type { GetImageResult } from 'astro';
+interface Props {
+  navConfig: NavConfigItem[]
+  backgroundImage: GetImageResult
+}
+const { backgroundImage, navConfig } = Astro.props;
+export type NavConfigItem  = {
+  link: string;
+  label: string;
+}
+---
+
+<ol class="site navigation list">
+  {
+    navConfig.map((configItem: NavConfigItem, index: number) => {
+      const renderedLi = (
+        <li class="crumb" style={
+          `background-image: url(${backgroundImage.src}); background-position: ${ (index * 10) }% 0%`
+        }>
+          <span class="highlight">
+            <a class="nav link" href={ configItem.link }>{ configItem.label }</a>
+          </span>
+        </li>
+      );
+
+      return renderedLi;
+    })
+  };
+</ol>
+<style lang="scss">
+  ol.list {
+    display: grid;
+    grid-gap: 1.5rem;
+    grid-auto-flow: column;
+
+    li.crumb {
+      padding: 15px;
+    }
+  }
+</style>

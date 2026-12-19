@@ -1,13 +1,8 @@
 ---
-interface Props {
-  title: string;
-};
-const {
-  title,
-} = Astro.props;
 
 ---
 <header class="site header">
+  <h2 class="main-page title">{ import.meta.env.INDEX_PAGE_TITLE }</h2>
   <nav class="site navigation">
     <!-- <span class="site headings-container">
       <h1 class="site title">{ title }</h1>
@@ -20,6 +15,10 @@ const {
 </header>
 <style lang="scss">
   @use "../styles/text.scss" as t;
+  h2 {
+    @include t.title-text;
+    color: white;
+  }
   @keyframes slideaway {
     from { display: block; }
     to { transform: translateY(40px); opacity: 0;}
@@ -28,15 +27,13 @@ const {
   nav {
     display: grid;
     grid-column: 3 / span 1;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
+    grid-template-rows: repeat(5, minmax(0, 1fr));
    }
 
   header {
     background-color: black;
     nav {
       transition: display 200ms;
-      animation: slideaway 200ms;
       display: none;
       opacity: 0;
     }
@@ -48,12 +45,6 @@ const {
       opacity: 1;
     }
   }
-
-  // .splash-image {
-  //   grid-column: 3 / span 1;
-  //   background-size: cover;
-  //   object-fit: contain;
-  // }
 
   .site.header {
     display: grid;
