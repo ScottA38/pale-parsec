@@ -31,11 +31,11 @@ const optimizedBackground: GetImageResult = await getImage({ src: tornBillboard,
 ---
 <MainLayout title="Freedom Driver" pageTitle={ import.meta.env.INDEX_PAGE_TITLE }>
   <Header>
-    <Nav navConfig={headerNavLinks} backgroundImage={optimizedBackground}/> 
     <span slot="subheading">
       <sub>For</sub>&#9;Seekers, searchers and heathens.
     </span>
   </Header> 
+  <Nav navConfig={headerNavLinks} backgroundImage={optimizedBackground}/> 
   <div class="main-content">
     <div class="music-item">
       <Image class="music-item image" src={londonNightScene} alt="A streetlit road scene near Victoria Station, London, United Kingdom"/>
@@ -62,8 +62,6 @@ const optimizedBackground: GetImageResult = await getImage({ src: tornBillboard,
   </div>
 </MainLayout>
 <style lang="scss">
-  
-
   .main-content {
     display: grid;
     padding: 3rem;
