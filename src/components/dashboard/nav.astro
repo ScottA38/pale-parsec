@@ -11,25 +11,27 @@ export type NavConfigItem  = {
 }
 ---
 
-<ol class="site navigation list">
-  {
-    navConfig.map((configItem: NavConfigItem, index: number) => {
-      const renderedLi = (
-        <a class="nav link" href={ configItem.link }>
-          <li class="crumb" style={
-            `background-image: url(${backgroundImage.src}); background-position: ${ (index * 10) }% 0%`
-          }>
-            <span class="highlight">
-              { configItem.label }
-            </span>
-          </li>
-        </a>
-      );
+<nav class="site navigation">
+  <ol class="site navigation list">
+    {
+      navConfig.map((configItem: NavConfigItem, index: number) => {
+        const renderedLi = (
+          <a class="nav link" href={ configItem.link }>
+            <li class="crumb" style={
+              `background-image: url(${backgroundImage.src}); background-position: ${ (index * 10) }% 0%`
+            }>
+              <span class="highlight">
+                { configItem.label }
+              </span>
+            </li>
+          </a>
+        );
 
-      return renderedLi;
-    })
-  };
-</ol>
+        return renderedLi;
+      })
+    };
+  </ol>
+</nav>
 <style lang="scss">
   a.nav.link {
     text-decoration: none;
@@ -43,10 +45,12 @@ export type NavConfigItem  = {
 
     li.crumb {
       padding: 15px;
+      border-radius: 5px;
       font-weight: 400;
       color: white;
       text-align: center;
       list-style-type: none;
+      text-shadow: black -3px 5px;
     }
   }
 </style>

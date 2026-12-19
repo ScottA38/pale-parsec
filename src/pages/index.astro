@@ -32,7 +32,7 @@ const optimizedBackground: GetImageResult = await getImage({ src: tornBillboard,
 <MainLayout pageTitle={ import.meta.env.INDEX_PAGE_TITLE }>
   <Header title="Freedom Driver">
     <span slot="subheading">
-      <sub>For</sub>&#9;music-lovers everywhere.
+      <sub>For</sub>&#9;music-lovers <u class="sub title">everywhere</u>.
     </span>
   </Header> 
   <Nav navConfig={headerNavLinks} backgroundImage={optimizedBackground}/> 
@@ -71,6 +71,10 @@ const optimizedBackground: GetImageResult = await getImage({ src: tornBillboard,
     .main-image.splash {
       grid-column: 2/3;
     }
+  }
+
+  u.sub.title {
+    text-decoration-color: hotpink;
   }
 
   .music-item {
