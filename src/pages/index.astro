@@ -29,10 +29,10 @@ const headerNavLinks: NavConfigItem[] = [
 const optimizedBackground: GetImageResult = await getImage({ src: tornBillboard, format: "webp" });
 
 ---
-<MainLayout title="Freedom Driver" pageTitle={ import.meta.env.INDEX_PAGE_TITLE }>
-  <Header>
+<MainLayout pageTitle={ import.meta.env.INDEX_PAGE_TITLE }>
+  <Header title="Freedom Driver">
     <span slot="subheading">
-      <sub>For</sub>&#9;Seekers, searchers and heathens.
+      <sub>For</sub>&#9;music-lovers everywhere.
     </span>
   </Header> 
   <Nav navConfig={headerNavLinks} backgroundImage={optimizedBackground}/> 

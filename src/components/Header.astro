@@ -1,17 +1,19 @@
 ---
-
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
 ---
 <header class="site header">
-  <h2 class="main-page title">{ import.meta.env.INDEX_PAGE_TITLE }</h2>
-  <nav class="site navigation">
-    <!-- <span class="site headings-container">
+  <div class="header content">
+    <span class="site headings-container">
       <h1 class="site title">{ title }</h1>
       <h2 class="site subheading">
         <slot name="subheading" />
       </h2>
-    </span> -->
+    </span>
     <slot name="default" />
-  </nav>
+  </div>
 </header>
 <style lang="scss">
   @use "../styles/text.scss" as t;
